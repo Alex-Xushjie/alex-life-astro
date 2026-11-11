@@ -5,15 +5,15 @@
       "desc": "My Friends",
       "link_list": [
         {
-          "name": "NoError",
+          "name": "Rick Cao",
           "link": "https://noerror.cc/",
-          "avatar": "https://noerror.cc/favicon.ico",
+          "avatar": "https://noerror.cc/profile.webp",
           "intro": "Network troubleshooting notes"
         },
         {
-          "name": "RouteReflect",
+          "name": "David Walker",
           "link": "https://blog.routereflect.com/",
-          "avatar": "https://blog.routereflect.com/favicon.ico",
+          "avatar": "/images/david-walker.jpg",
           "intro": "Personal blog"
         },
         {
