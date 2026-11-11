@@ -1,76 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Comment from '@/components/waline/Comment.astro';
-import fs from 'node:fs';
-import path from 'node:path';
-import { friendCircleServer } from '../consts.ts';
+import { friendCircleServer } from '../consts';
+import { friendList, specialList, getFriendFeed } from '../utils/friends';
 
-interface FriendArticle {
-  title: string;
-  created: string;
-  link: string;
-  author: string;
-  avatar: string;
-}
-
-interface FriendStats {
-  friends_num: number;
-  active_num: number;
-  error_num: number;
-  article_num: number;
-  last_updated_time: string;
-}
-
-interface FriendData {
-  statistical_data: FriendStats;
-  article_data: FriendArticle[];
-}
-
-interface FriendLink {
-  name: string;
-  link: string;
-  avatar: string;
-  intro: string;
-}
-
-interface SpecialLink {
-  name: string;
-  intro: string;
-  link: string;
-  avatar: string;
-}
-
-interface LinksData {
-  friends: {
-    id_name: string;
-    desc: string;
-    link_list: (FriendLink | SpecialLink)[];
-  }[];
-}
-
-const linksJsonPath = path.join(process.cwd(), 'public', 'links.json');
-const linksData: LinksData = JSON.parse(fs.readFileSync(linksJsonPath, 'utf-8'));
-const friendGroup = linksData.friends.find((g) => g.id_name === 'cf-links');
-const specialGroup = linksData.friends.find((g) => g.id_name === 'special-links');
-const friendList = (friendGroup?.link_list || []) as FriendLink[];
-const specialList = (specialGroup?.link_list || []) as SpecialLink[];
-
-const API_URL = friendCircleServer + '/all.json';// friend-circle-lite 服务的json数据
-let data: FriendData | null = null;
-let fetchError = false;
-
-try {
-  const res = await fetch(API_URL, {
-    headers: { 'Accept': 'application/json' },
-  });
-  if (res.ok) {
-    data = await res.json();
-  } else {
-    fetchError = true;
-  }
-} catch {
-  fetchError = true;
-}
+const data = await getFriendFeed();
+const fetchError = Boolean(friendCircleServer && !data);
 
 const stats = data?.statistical_data;
 const articles = data?.article_data || [];
@@ -169,8 +104,8 @@ const articles = data?.article_data || [];
     {
       fetchError && (
         <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6 text-center text-amber-700 dark:text-amber-400 mb-8">
-          <p class="font-semibold">Unable to connect to the friend-links service</p>
-          <p class="text-sm mt-1">Service URL: {API_URL}</p>
+          <p class="font-semibold">Latest posts are temporarily unavailable</p>
+
         </div>
       )
     }
@@ -243,7 +178,7 @@ const articles = data?.article_data || [];
     }
 
     {
-      !fetchError && !stats && (
+      friendList.length === 0 && specialList.length === 0 && articles.length === 0 && (
         <div class="text-center py-12 text-[var(--color-text-quiet)]">
           <p>No friend links yet</p>
         </div>

@@ -1,3 +1,33 @@
 {
-  "friends": []
+  "friends": [
+    {
+      "id_name": "cf-links",
+      "desc": "My Friends",
+      "link_list": [
+        {
+          "name": "NoError",
+          "link": "https://noerror.cc/",
+          "avatar": "https://noerror.cc/favicon.ico",
+          "intro": "Network troubleshooting notes"
+        },
+        {
+          "name": "RouteReflect",
+          "link": "https://blog.routereflect.com/",
+          "avatar": "https://blog.routereflect.com/favicon.ico",
+          "intro": "Personal blog"
+        },
+        {
+          "name": "Alex Zhao",
+          "link": "https://loopback.top/",
+          "avatar": "https://loopback.top/profile-icon.jpg",
+          "intro": "Routing, switching, and network automation"
+        }
+      ]
+    },
+    {
+      "id_name": "special-links",
+      "desc": "Special Picks",
+      "link_list": []
+    }
+  ]
 }

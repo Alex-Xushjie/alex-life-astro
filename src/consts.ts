@@ -1,4 +1,4 @@
-﻿export const SITE_TITLE = "Alex's Life";
+export const SITE_TITLE = "Alex's Life";
 export const SITE_DESCRIPTION = 'Bridging the digital world, exploring the deep blue.';
 export const SITE_AUTHOR = 'Alex XU';
 export const SITE_ROLE = 'Network Engineer & Diver';
@@ -24,4 +24,4 @@ export const SOCIAL_LINKS = [
 
 export const npmCDN = '';
 export const walineServer = '';//宸叉坊鍔犲畨鍏ㄥ煙鍚嶏紝鑻ユ湁闇€瑕侊紝鑷閮ㄧ讲
-export const friendCircleServer = '';//宸叉坊鍔犲畨鍏ㄥ煙鍚嶏紝鑻ユ湁闇€瑕侊紝鑷閮ㄧ讲
+export const friendCircleServer = import.meta.env.FRIEND_CIRCLE_SERVER?.trim() || '';
