@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublicKnowledge, knowledgeTypes, knowledgeUrl } from '@/utils/knowledge';
+
+const entries = await getPublicKnowledge();
+const groups = [
+  { id: 'technology', title: 'Technology', values: [...new Set(entries.flatMap(({ data }) => data.technologies))].sort() },
+  { id: 'vendor', title: 'Vendor', values: [...new Set(entries.flatMap(({ data }) => data.vendors))].sort() },
+  { id: 'type', title: 'Content type', values: knowledgeTypes },
+];
+---
+<BaseLayout title="Engineering Playbook" description="Network engineering configuration, troubleshooting, design, and product notes.">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <h1 class="text-4xl font-bold">Engineering Playbook</h1>
+    <div class="mt-5 flex flex-wrap items-center gap-4">
+      <button type="button" data-search-trigger class="rounded-lg border border-[var(--color-border)] px-4 py-2 hover:text-primary">Search articles</button>
+      {groups.map(({ id, title }) => <a class="text-primary hover:underline" href={`#${id}`}>{title}</a>)}
+    </div>
+    {groups.map(({ id, title, values }) => (
+      <section id={id} class="mt-10 scroll-mt-24">
+        <h2 class="mb-4 text-2xl font-semibold">{title}</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {values.map((value) => {
+            const matches = entries.filter(({ data }) => {
+              if (id === 'technology') return data.technologies.includes(value);
+              if (id === 'vendor') return data.vendors.includes(value);
+              return data.kind === value;
+            });
+            return (
+              <div class="rounded-xl border border-[var(--color-border)] p-4">
+                <h3 class="font-semibold">{value}</h3>
+                {matches.length ? (
+                  <ul class="mt-2 space-y-2">
+                    {matches.map(({ id, data }) => <li><a class="text-primary hover:underline" href={knowledgeUrl(id)}>{data.title}</a></li>)}
+                  </ul>
+                ) : <p class="mt-2 text-sm text-[var(--color-text-secondary)]">No articles yet.</p>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

@@ -65,3 +65,11 @@ export const SITE_COVER = '/images/background.jpg';
 ## 作者
 
 Alex XU
+
+### Engineering Playbook 发布流程
+
+- 私有工程笔记和待审草稿存放在 Blog 仓库之外，例如独立的本地 Markdown 目录或组织允许的私有仓库。Blog 的构建、搜索和部署不读取该目录。
+- 人工审阅公开稿和附件，移除客户标识、内部地址、拓扑、日志、凭据和受限资料。需要验证的案例用实验室数据复现。
+- 将审阅通过的独立 Markdown 文章放进 `src/content/knowledge/public/`，填写 `title`、`description`、`kind`、`technologies` 和可选的 `vendors`，并设置 `reviewedForPublication: true`。同类技术及厂商请沿用已有拼写。共享技术标签会产生相关文章链接。
+- 审阅标记控制知识库页面和搜索索引。整个 Git 仓库及 `public/` 静态目录都应只包含可公开的内容。私有稿不要放进这些路径，即使省略审阅标记。
+- 运行 `npm run build`，检查 `dist/knowledge/` 和 `dist/search-index.json` 后，按 Blog 的现有发布流程操作。

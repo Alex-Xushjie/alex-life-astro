@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { getPublicKnowledge } from '@/utils/knowledge';
 
 function stripMarkdown(raw: string): string {
   return raw
@@ -31,7 +32,17 @@ export async function GET() {
       body: stripMarkdown(p.body || '').slice(0, 400),
     }));
 
-  return new Response(JSON.stringify(entries), {
+  const knowledge = (await getPublicKnowledge()).map(({ id, data, body }) => ({
+    title: data.title,
+    description: data.description,
+    category: data.kind,
+    tags: [...data.technologies, ...data.vendors],
+    slug: id,
+    type: 'knowledge',
+    body: body || '',
+  }));
+
+  return new Response(JSON.stringify([...entries, ...knowledge]), {
     headers: { 'Content-Type': 'application/json' },
   });
 }

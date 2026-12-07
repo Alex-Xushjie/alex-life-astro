@@ -1,0 +1,44 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublicKnowledge, knowledgeUrl } from '@/utils/knowledge';
+
+export async function getStaticPaths() {
+  const entries = await getPublicKnowledge();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      related: entries.filter((candidate) =>
+        candidate.id !== entry.id &&
+        candidate.data.technologies.some((technology) => entry.data.technologies.includes(technology))
+      ).slice(0, 4),
+    },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'knowledge'>;
+  related: CollectionEntry<'knowledge'>[];
+}
+
+const { entry, related } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, kind, technologies, vendors } = entry.data;
+---
+<BaseLayout title={title} description={description} ogType="article">
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <a href="/knowledge/" class="text-primary hover:underline">Engineering Playbook</a>
+    <h1 class="mt-4 text-4xl font-bold">{title}</h1>
+    <p class="mt-3 text-[var(--color-text-secondary)]">{[kind, ...technologies, ...vendors].join(' · ')}</p>
+    <div class="prose dark:prose-invert mt-8 max-w-none"><Content /></div>
+    {related.length > 0 && (
+      <section class="mt-10 border-t border-[var(--color-border)] pt-6">
+        <h2 class="text-xl font-semibold">Related articles</h2>
+        <ul class="mt-3 space-y-2">
+          {related.map(({ id, data }) => <li><a class="text-primary hover:underline" href={knowledgeUrl(id)}>{data.title}</a></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</BaseLayout>
