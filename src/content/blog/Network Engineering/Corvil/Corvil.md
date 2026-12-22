@@ -3,7 +3,7 @@ title: 'Beyond "100x Better Than Wireshark": First Look at Corvil'
 date: 2026-12-22
 description: "How a single interview question broke my traditional networking mindset and introduced me to the world of nanosecond-level quant monitoring."
 category: "Network Engineering"
-cover: /images/Corvil_Series.jpg
+cover: /images/Corvil_Series.webp
 tags:
   - Corvil
   - Low Latency
