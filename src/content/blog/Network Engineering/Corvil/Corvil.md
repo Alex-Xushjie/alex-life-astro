@@ -17,6 +17,8 @@ pinned: false
 draft: false
 ---
 
+# Beyond "100x Better Than Wireshark": First Look at Corvil
+
 During a recent network engineering interview with a top-tier quant firm, the interviewer casually dropped a name I hadn't touched before—**Corvil**—and added:
 
 > *"It’s 100 times better than Wireshark. You should definitely read up on it."*
@@ -34,6 +36,7 @@ To understand why quant firms pay top dollar for Corvil, imagine a classic Tuesd
 > **Trader (09:30:02 AM):** *"Hey, our execution lagged at the open and we missed a fill. Network looks jittery—can you check?"*
 
 If you are using a traditional enterprise toolkit, here is what happens next:
+
 1. You check **SNMP** graphs. Interface utilization is sitting calmly at `12%`. Zero errors.
 2. You check the switch CLI. No obvious interface drops.
 3. You think about running `tcpdump` on the trading server—**stop right there.** On a low-latency box where engineers bypass the OS kernel just to save a few microseconds, touching the host CPU with a sniffer or monitoring agent is a fireable offense.
@@ -80,3 +83,30 @@ Packet capture is just the tip of the iceberg. Deploying Corvil in a colocation 
                                                │  Corvil Appliance │
                                                │ (Capture & Decode)│
                                                └───────────────────┘
+```
+
+Looking at this topology, four engineering pillars immediately stand out:
+
+* **Clean Acquisition (`Optical TAP` > `SPAN`):** Standard switch `SPAN` ports add jitter and silently drop physical-layer `CRC` errors before mirroring. Optical TAPs feed an exact physical copy—bad frames included—straight into the capture fabric.
+* **Nanosecond Alignment (`PTP`):** Measuring hop-by-hop latency across switches and gateways only works if every capture point shares the exact same clock down to the nanosecond.
+* **Real-Time In-Memory Analytics:** Before packets even hit disk, Corvil flags microbursts, queue congestion, and dying optics causing silent `CRC` bursts.
+* **Trading-Layer Visibility:** Because it decodes market data natively, it doesn't just count packets—it tracks sequence numbers to alert on **Market Data Gaps** and correlates inbound ticks with outbound orders to calculate **Tick-to-Trade** latency.
+
+---
+
+## The Mental Shift
+
+> Traditional networking asks: **"Is it up?"**  
+> Quant networking asks: **"Is it deterministic down to the microsecond?"**
+
+Once I saw that, the "100x better than Wireshark" comment finally clicked. It's not about a prettier UI; it's about completely eliminating blind spots when microseconds equal PnL.
+
+This post is just the 30,000-foot view. I’m turning my study notes into a full **Corvil** series to dig into the actual engineering behind each layer:
+
+- [x] **Part 0:** Breaking the misconception (this post)
+- [ ] **Part 1:** Traffic Acquisition & Timing — `Optical TAP` vs. `SPAN`, TAP Aggregation, and `PTP`
+- [ ] **Part 2:** Architecture & Terminology — Appliances, CMC, Streams, and Captures
+- [ ] **Part 3:** Network Troubleshooting — Hunting Microbursts and silent `CRC` errors
+- [ ] **Part 4:** Trading Visibility — Market Data Gaps, Order Flow, and Multi-hop Latency
+
+Stay tuned for Part 1.
