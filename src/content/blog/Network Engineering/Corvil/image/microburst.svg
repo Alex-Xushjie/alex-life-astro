@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#fff4de"><rect width="600" height="360" rx="16" fill="#102b38"/><text x="30" y="42">One minute of egress traffic</text><text x="570" y="42" text-anchor="end" fill="#80e1cb">12% average</text>
+<path d="M30 78H570V108H30Z" fill="#26505a"/><path d="M30 78H95V108H30Z" fill="#80e1cb"/>
+<path d="M30 142H570" stroke="#48616a"/>
+<text x="30" y="181">Zoom in on traffic arriving at the output queue</text>
+<path d="M30 307H217V211H383V307H570V317H30Z" fill="#2f6267"/>
+<path d="M217 211H383V255H217Z" fill="#ffaa6c"/>
+<path d="M30 255H570" stroke="#fff4de" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="300" y="240" text-anchor="middle" fill="#112c39" font-weight="bold">300 µs</text>
+<text x="562" y="244" text-anchor="end">Link capacity</text>
+<text x="300" y="344" text-anchor="middle" fill="#ffc08c">Excess traffic waits in the queue</text></svg>

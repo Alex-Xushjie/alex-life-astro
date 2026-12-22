@@ -350,3 +350,36 @@ html {
 
 
 
+
+/* Reading layout for the Corvil essay only */
+.prose .corvil-essay {
+  max-width: 66ch;
+  margin-inline: auto;
+  font-size: clamp(1rem, 0.96rem + 0.23vw, 1.125rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.prose .corvil-essay p { margin-block: 1.1em; }
+.prose .corvil-essay h2 {
+  margin: 2.25em 0 .65em;
+  padding: 0;
+  border: 0;
+  font-size: 1.45em;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.prose .corvil-essay blockquote {
+  margin: 1.6em auto;
+  padding: 0;
+  max-width: 34ch;
+  border: 0;
+  background: transparent;
+  font: italic 1.28em/1.5 Georgia, serif;
+  text-align: center;
+}
+.prose .corvil-essay blockquote p::before,
+.prose .corvil-essay blockquote p::after { content: none; }
+.prose .corvil-essay img { width: 100%; margin: 1.8em auto .5em; }
+.prose .corvil-essay p:has(img) + p,
+.prose .corvil-essay hr + p { font-size: .86em; line-height: 1.6; }
