@@ -1,0 +1,52 @@
+---
+const repo = 'Alex-Xushjie/alex-life-astro';
+const repoId = 'R_kgDOTfTmgg';
+const category = 'Announcements';
+const categoryId = 'DIC_kwDOTfTmgs4DOKAV';
+---
+
+<blog-comments data-repo={repo} data-repo-id={repoId} data-category={category} data-category-id={categoryId} class="block not-prose">
+  <h2 class="text-xl font-semibold mb-5">Comments</h2>
+  <p role="status" class="text-[var(--color-text-secondary)]">Comments are currently unavailable.</p>
+  <div class="giscus"></div>
+</blog-comments>
+
+<script>
+  class BlogComments extends HTMLElement {
+    observer = new MutationObserver(() => this.sync());
+    settings() {
+      const root = document.documentElement;
+      return { lang: root.lang.startsWith('zh') ? 'zh-CN' : 'en',
+        theme: root.classList.contains('dark') ? 'dark' : 'light' };
+    }
+    sync() {
+      const config = this.settings();
+      const zh = config.lang === 'zh-CN';
+      this.querySelector('h2')!.textContent = zh ? '评论' : 'Comments';
+      const status = this.querySelector('p')!;
+      const frame = this.querySelector('iframe');
+      status.hidden = !!frame;
+      status.textContent = this.dataset.categoryId && !this.hasAttribute('failed')
+        ? (zh ? '正在加载评论…' : 'Loading comments…')
+        : (zh ? '评论暂未开放。' : 'Comments are currently unavailable.');
+      frame?.contentWindow?.postMessage({ giscus: { setConfig: config } }, 'https://giscus.app');
+    }
+    connectedCallback() {
+      this.sync();
+      this.observer.observe(document.documentElement, {attributes:true, attributeFilter:['class','lang']});
+      this.observer.observe(this.querySelector('.giscus')!, {childList:true});
+      if (!this.dataset.categoryId || this.querySelector('script')) return;
+      const script = document.createElement('script');
+      script.src = 'https://giscus.app/client.js';
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      Object.assign(script.dataset, this.dataset, this.settings(), {
+        mapping:'pathname', strict:'1', reactionsEnabled:'1', emitMetadata:'0', inputPosition:'top'
+      });
+      script.onerror = () => { this.setAttribute('failed',''); this.sync(); };
+      this.append(script);
+    }
+    disconnectedCallback() { this.observer.disconnect(); }
+  }
+  if (!customElements.get('blog-comments')) customElements.define('blog-comments', BlogComments);
+</script>
